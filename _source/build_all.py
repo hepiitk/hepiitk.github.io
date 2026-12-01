@@ -583,11 +583,10 @@ def build_seminars():
 # 7. CONTACT PAGE  (contact.html)  —  edit EDITORS
 # ==========================================================================
 EDITORS = [
-    ("Subrata Samanta", "samantaphy20@iitk.ac.in"),
-    ("Atanu Samanta", "asamanta23@iitk.ac.in"),
-    ("Debmalya Dey", "debmalyad23@iitk.ac.in"),
-    ("Pushkar Soni", "pushkars21@iitk.ac.in"),
-    ("Shibam Das", "shibamdas23@iitk.ac.in"),
+    ("Aleena Grace", "aleenagt26@iitk.ac.in"),
+    ("Aritrajit Raha", "aritrajitr24@iitk.ac.in"),
+    ("Siddhartha Bandyopadhyay", "siddhartha25@iitk.ac.in"),
+    ("Saurabh Rai", "saurabhrai25@iitk.ac.in"),
 ]
 
 
