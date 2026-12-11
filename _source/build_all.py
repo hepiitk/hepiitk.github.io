@@ -118,18 +118,18 @@ BRAND_MARK = """
 # Remember: GitHub Pages is case-sensitive — "Photo.WEBP" is not "photo.webp".
 IMG_DIR = "assets"
 
-# Photos on the Home page. They live in assets/Home/ — shrink them first (see the
+# Photos on the Home page. They live in assets/home/ — shrink them first (see the
 # README). A photo whose file is missing simply doesn't appear.
 #   GROUP_PHOTO : one wide photo of the group, between the numbers and
 #                 "What we work on": (file, caption) — or None for no photo
 #   GALLERY     : a row of up to four photos under the news, "Around the group":
 #                 (file, short description for screen readers) — or [] for none
-GROUP_PHOTO = ("Home/group-2025.webp", "The HEP group at IIT Kanpur, March 2025")
+GROUP_PHOTO = ("home/group-2025.webp", "The HEP group at IIT Kanpur, March 2025")
 GALLERY = [
-    ("Home/posters-1.webp", "A student explaining a poster"),
-    ("Home/posters-2.webp", "A discussion in front of a poster"),
-    ("Home/posters-3.webp", "Students gathered round a poster"),
-    ("Home/posters-4.webp", "A faculty member reading a poster"),
+    ("home/posters-1.webp", "A student explaining a poster"),
+    ("home/posters-2.webp", "A discussion in front of a poster"),
+    ("home/posters-3.webp", "Students gathered round a poster"),
+    ("home/posters-4.webp", "A faculty member reading a poster"),
 ]
 GALLERY_NOTE = "Poster session, March 2025"
 
