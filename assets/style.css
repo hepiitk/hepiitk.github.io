@@ -1484,6 +1484,7 @@ code, kbd, samp {
   border-top-right-radius: 0;
 }
 .symposium__schedule .embed iframe { height: 34rem; }
+.symposium--noposter { grid-template-columns: minmax(0, 1fr); }
 
 @media (max-width: 760px) {
   .symposium { grid-template-columns: 1fr; }
