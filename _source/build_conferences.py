@@ -31,7 +31,7 @@ from build_all import *  # noqa: F401,F403  (shared helpers: head, footer, img, 
 #   dates     : the dates as they should appear;  "&amp;" is how you write "&"
 #   title     : heading of the card
 #   body      : one or two sentences under the heading
-#   poster    : poster file inside assets/ConferenceWorkshop/ (click opens it full
+#   poster    : poster file inside assets/conferences/ (click opens it full
 #               size), or None — the card then shows the text across the full width
 #   website   : the meeting's own web page, or None
 #   sheet     : the long ID in the programme's Google-Sheet link
@@ -42,9 +42,9 @@ from build_all import *  # noqa: F401,F403  (shared helpers: head, footer, img, 
 EVENTS = [
     {
         "kind": "Conference",
-        "id": "National Strings Meeting 2026",
+        "id": "nsm-2026",
         "start": "2026-12-15",
-        "dates": "15 December &amp; 19 December 2026",
+        "dates": "15-19 December 2026",
         "title": "National Strings Meeting (NSM) 2026",
         "body": "The 2026 NSM is hosted by the String theory group at the Department of Physics, Indian Institute of Technology Kanpur.",
         "poster": "nsm-2026.webp",
@@ -167,10 +167,10 @@ def card(e):
 
     poster_html, buttons = "", []
     if e["poster"]:
-        poster_url = f"{IMG_DIR}/ConferenceWorkshop/{e['poster']}"
+        poster_url = f"{IMG_DIR}/conferences/{e['poster']}"
         poster_html = f"""
         <a class="symposium__poster" href="{poster_url}" target="_blank" rel="noopener"
-           title="Open the full-size poster">{img('ConferenceWorkshop/' + e['poster'], plain_title + ' poster')}</a>"""
+           title="Open the full-size poster">{img('conferences/' + e['poster'], plain_title + ' poster')}</a>"""
         buttons.append(f'<a class="btn btn--ghost" href="{poster_url}" target="_blank" rel="noopener">View poster</a>')
     if e["website"]:
         buttons.append(ext(e["website"], "Meeting website", "external", "btn btn--ghost"))

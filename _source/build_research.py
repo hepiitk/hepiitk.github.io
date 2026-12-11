@@ -458,7 +458,7 @@ def slideshow(area, label):
     figs = FIGURES.get(area, [])
     slides = [f for f in figs if os.path.exists(os.path.join(OUT, IMG_DIR, f["image"]))]
     if len(slides) < len(figs):
-        print(f"  note: {len(figs) - len(slides)} {area} figure(s) not in {IMG_DIR}/Research yet — "
+        print(f"  note: {len(figs) - len(slides)} {area} figure(s) not in {IMG_DIR}/research yet — "
               "run  python3 _source/build_research.py --figures")
     if not slides:
         return ""
@@ -686,7 +686,7 @@ def fetch_figures(force=False):
         time.sleep(1)  # be polite to INSPIRE-HEP / arXiv
     print(f"\n{done} figure(s) saved, {failed} failed.")
 
-    # pictures in assets/Research that no slide uses any more
+    # pictures in assets/research that no slide uses any more
     used = {os.path.basename(f["image"]) for area in FIGURES.values() for f in area}
     folder = os.path.join(OUT, IMG_DIR, "Research")
     unused = sorted(n for n in os.listdir(folder) if n.endswith(".webp") and n not in used) \
@@ -694,7 +694,7 @@ def fetch_figures(force=False):
     if unused:
         print("\nNot used by any slide any more (you can delete these):")
         for n in unused:
-            print(f"  {IMG_DIR}/Research/{n}")
+            print(f"  {IMG_DIR}/research/{n}")
 
 
 if __name__ == "__main__":

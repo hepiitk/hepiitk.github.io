@@ -19,7 +19,7 @@ change the text inside the quotes.
 ALUMNI are one line each: "name", "role" (e.g. "PhD 2026") and "now" (present
 position, or "" if not known).
 
-Write "&" as "&amp;" inside text. Member counts on the Members and Home pages
+Write "&" as "&amp;" inside text. Member counts on the members and Home pages
 are counted automatically.
 """
 
@@ -535,7 +535,7 @@ def person_card(p, variant=""):
     else:
         links.append('<span class="chip chip--muted">' + ICON["doc"] + "<span>Publications</span></span>")
     key = html.escape((name + " " + (interests or "")).lower(), quote=True)
-    photo = img("Members/" + p["photo"], name) if p.get("photo") else ""
+    photo = img("members/" + p["photo"], name) if p.get("photo") else ""
     return f"""        <article class="person {variant}" data-person="{key}">
           <span class="person__avatar">{photo}<span aria-hidden="true">{initials(name)}</span></span>
           <div class="person__body">
@@ -563,7 +563,7 @@ def roster_item(p):
             f"{name} publications</span>{ICON['doc']}</a>"
         )
     key = html.escape(name.lower(), quote=True)
-    photo = img("Members/" + p["photo"], name) if p.get("photo") else ""
+    photo = img("members/" + p["photo"], name) if p.get("photo") else ""
     return f"""          <li data-person="{key}"><div class="wall__item">
             <span class="wall__photo">{photo}<span aria-hidden="true">{initials(name)}</span></span>
             <span class="wall__name">{name}</span>
