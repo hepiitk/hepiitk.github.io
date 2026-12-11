@@ -34,9 +34,9 @@ NEWS = [
         "link": ("https://hepiitk.github.io/nsm2026/schedule.html#public-talk", "Details"),
         },
     {
-        "tag": "Discussion Meeting",
+        "tag": "Conference",
         "title": "National Strings Meeting 2026",
-        "body": "The NSM 2026 will be held from 15 December to 19 December 2026.",
+        "body": "The NSM 2026 will be held from 15 December to 19 December 2026. The conference will take place at two venues on campus: the Outreach Auditorium and Lecture Hall 18 (L-18). ",
         "link": ("nsm2026", "Webpage and details"),
         },
     {
