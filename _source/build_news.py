@@ -28,6 +28,12 @@ from build_all import *  # noqa: F401,F403  (shared helpers: head, footer, img, 
 # ==========================================================================
 NEWS = [
     {
+        "tag": "Public lecture by Ashoke Sen",
+        "title": "Gravity from Strings and Strings from Gravity",
+        "body": "Ashoke Sen will deliver an IIT Kanpur Institute Lecture on Thursday 17 December 2026 at 17:00 in Lecture Hall 20 (L-20). All are cordially invited.",
+        "link": ("https://hepiitk.github.io/nsm2026/schedule.html#public-talk", "Details"),
+        },
+    {
         "tag": "Discussion Meeting",
         "title": "National Strings Meeting 2026",
         "body": "The NSM 2026 will be held from 15 December to 19 December 2026.",

@@ -41,6 +41,20 @@ from build_all import *  # noqa: F401,F403  (shared helpers: head, footer, img, 
 #   open      : True -> the programme starts unfolded
 EVENTS = [
     {
+        "kind": "Conference",
+        "id": "National Strings Meeting 2026",
+        "start": "2026-12-15",
+        "dates": "15 December &amp; 19 December 2026",
+        "title": "National Strings Meeting (NSM) 2026",
+        "body": "The 2026 NSM is hosted by the String theory group at the Department of Physics, Indian Institute of Technology Kanpur.",
+        "poster": "nsm-2026.webp",
+        "website": "https://hepiitk.github.io/nsm2026/index.html",
+        "sheet": None,
+        "gid": None,
+        "highlight": True,
+        "open": False,
+    },
+    {
         "kind": "Symposium",
         "id": "symposium-2026",
         "start": "2026-01-31",
