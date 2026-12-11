@@ -1111,6 +1111,30 @@ code, kbd, samp {
 /* a figure whose file is missing removes itself completely */
 .figure:has(img[data-failed]) { display: none; }
 
+/* Home page: the wide group photo, cropped to a banner shape */
+.figure--banner img { aspect-ratio: 5 / 2; object-fit: cover; object-position: center 40%; }
+@media (max-width: 640px) { .figure--banner img { aspect-ratio: 3 / 2; } }
+
+/* Home page: "Around the group", a row of four photos (two per row on phones) */
+.photo-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-3); }
+.photo-strip__item {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  background: var(--paper-2);
+}
+.photo-strip__item img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 0.35s var(--ease);
+}
+.photo-strip__item:hover img { transform: scale(1.04); }
+.photo-strip__item:has(img[data-failed]) { display: none; }
+.photo-section:not(:has(img:not([data-failed]))) { display: none; }
+@media (max-width: 760px) { .photo-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
 /* Wide banner strip under a page masthead */
 .banner {
   margin: 0;

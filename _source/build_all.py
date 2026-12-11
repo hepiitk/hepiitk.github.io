@@ -30,6 +30,7 @@ To download any missing research figures (see build_research.py) and then
 rebuild everything:                            python3 _source/build_all.py --figures
 """
 
+import datetime
 import html
 import os
 import re
@@ -116,6 +117,21 @@ BRAND_MARK = """
 # itself on the page (no broken-image icon), so it is safe to add later.
 # Remember: GitHub Pages is case-sensitive — "Photo.WEBP" is not "photo.webp".
 IMG_DIR = "assets"
+
+# Photos on the Home page. They live in assets/Home/ — shrink them first (see the
+# README). A photo whose file is missing simply doesn't appear.
+#   GROUP_PHOTO : one wide photo of the group, between the numbers and
+#                 "What we work on": (file, caption) — or None for no photo
+#   GALLERY     : a row of up to four photos under the news, "Around the group":
+#                 (file, short description for screen readers) — or [] for none
+GROUP_PHOTO = ("Home/group-2025.webp", "The HEP group at IIT Kanpur, March 2025")
+GALLERY = [
+    ("Home/posters-1.webp", "A student explaining a poster"),
+    ("Home/posters-2.webp", "A discussion in front of a poster"),
+    ("Home/posters-3.webp", "Students gathered round a poster"),
+    ("Home/posters-4.webp", "A faculty member reading a poster"),
+]
+GALLERY_NOTE = "Poster session, March 2025"
 
 # Institute emblem in the masthead: copy either top-level .jpg from the old
 # export to assets/iitk-logo.svg. Falls back to the drawn mark above.
@@ -355,8 +371,9 @@ def write(name, body):
 def build_index():
     """Home page. Counts, news and research areas come from the other files."""
     from build_members import FACULTY, POSTDOCS, STUDENTS, ALUMNI
-    from build_news import NEWS
+    from build_news import NEWS, news_meta
     from build_research import THRUSTS
+    from build_conferences import EVENTS
 
     cards = []
     for t in THRUSTS:
@@ -376,11 +393,69 @@ def build_index():
         if n["link"]:
             link = f'<p class="mt-0"><a href="{n["link"][0]}">{n["link"][1]} →</a></p>'
         news_items.append(f"""        <li data-reveal>
-          <span class="meta">{n['tag']}</span>
+          <span class="meta">{news_meta(n)}</span>
           <h3>{n['title']}</h3>
           <p>{n['body']}</p>
           {link}
         </li>""")
+
+    # Top card on the right: the next meeting from EVENTS (build_conferences.py),
+    # shown from now until a week after it starts. With nothing coming up it is
+    # the general in-house symposium card instead.
+    today = datetime.date.today().isoformat()
+    week_ago = (datetime.date.today() - datetime.timedelta(days=7)).isoformat()
+    soon = sorted((e for e in EVENTS if len(e["start"]) == 10 and e["start"] >= week_ago),
+                  key=lambda e: e["start"])
+    if soon:
+        e = soon[0]
+        label = "Upcoming" if e["start"] > today else "Happening now"
+        more = (f'<a href="{e["website"]}" target="_blank" rel="noopener">Meeting website →</a>'
+                if e["website"] else f'<a href="conferences.html#{e["id"]}">Details →</a>')
+        event_card = f"""          <div class="card accent-gold" data-reveal>
+            <span class="card__icon">{ICON['calendar']}</span>
+            <span class="meta">{label} · {e['kind']}</span>
+            <h3>{e['title']}</h3>
+            <p><strong>{e['dates']}</strong></p>
+            <p>{e['body']}</p>
+            <p class="mt-4">{more}</p>
+          </div>"""
+    else:
+        event_card = f"""          <div class="card accent-gold" data-reveal>
+            <span class="card__icon">{ICON['news']}</span>
+            <h3>In-house symposium</h3>
+            <p>The group meets every year for a two-day in-house symposium where every
+               subgroup presents its current work.</p>
+            <p class="mt-4"><a href="conferences.html">Past &amp; upcoming meetings →</a></p>
+          </div>"""
+
+    # the wide group photo, and the row of photos under the news
+    photo = ""
+    if GROUP_PHOTO:
+        photo = f"""
+  <section class="section section--tight">
+    <div class="wrap">
+      {figure(GROUP_PHOTO[0], caption=GROUP_PHOTO[1], cls="figure figure--banner")}
+    </div>
+  </section>
+"""
+    gallery = ""
+    if GALLERY:
+        tiles = "\n".join(
+            f'        <a class="photo-strip__item" href="{IMG_DIR}/{f}" target="_blank" rel="noopener">{img(f, alt)}</a>'
+            for f, alt in GALLERY[:4])
+        gallery = f"""
+  <section class="section section--tight photo-section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Around the group</h2>
+        <span class="section-head__aside">{GALLERY_NOTE}</span>
+      </div>
+      <div class="photo-strip">
+{tiles}
+      </div>
+    </div>
+  </section>
+"""
 
     body = head(
         "Home",
@@ -393,7 +468,7 @@ def build_index():
     <div class="wrap hero__grid">
       <div>
         <p class="eyebrow">Department of Physics · IIT Kanpur</p>
-        <h1>From quarks to <em>colliding stars</em></h1>
+        <h1>From quarks to <em>quantum gravity</em></h1>
         <div class="hero__rule"></div>
         <!-- <p class="lede dropcap">
           We are faculty, postdoctoral fellows and graduate students in the Department of
@@ -433,7 +508,7 @@ def build_index():
       </div>
     </div>
   </section>
-
+{photo}
   <section class="section">
     <div class="wrap">
       <div class="section-head">
@@ -457,6 +532,7 @@ def build_index():
           <a class="btn btn--ghost mt-4" href="news.html">All news &amp; openings {ICON['arrow']}</a>
         </div>
         <div class="stack">
+{event_card}
           <div class="card accent-maroon" data-reveal>
             <span class="card__icon">{ICON['calendar']}</span>
             <h3>Seminars &amp; journal clubs</h3>
@@ -472,18 +548,11 @@ def build_index():
                N-PDF applications.</p>
             <p class="mt-4"><a href="news.html#positions">Open positions →</a></p>
           </div>
-          <div class="card accent-gold" data-reveal>
-            <span class="card__icon">{ICON['news']}</span>
-            <h3>In-house symposium</h3>
-            <p>The group meets every year for a two-day in-house symposium where every
-               subgroup presents its current work.</p>
-            <p class="mt-4"><a href="conferences.html">Past &amp; upcoming meetings →</a></p>
-          </div>
         </div>
       </div>
     </div>
   </section>
-"""
+{gallery}"""
     body += footer().replace(
         '<script src="assets/js/app.js" defer></script>',
         '<script src="assets/js/app.js" defer></script>\n<script src="assets/js/collider.js" defer></script>')

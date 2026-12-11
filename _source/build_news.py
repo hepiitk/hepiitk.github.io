@@ -8,6 +8,7 @@ Add a news item at the TOP of NEWS (newest first) by copying a { ... } block.
 The Home page shows the four newest items automatically.
 
   "tag"    small label above the title: Symposium, New faculty, Award, Placement...
+  "date"   shown next to the label, e.g. "10 Dec 2026", or None
   "title"  heading of the item
   "body"   the text (a long text can be split over lines, each piece in quotes)
   "link"   None, or a button: ("address", "button text")
@@ -29,36 +30,42 @@ from build_all import *  # noqa: F401,F403  (shared helpers: head, footer, img, 
 NEWS = [
     {
         "tag": "Public lecture by Ashoke Sen",
+        "date": "17 Dec 2026",
         "title": "Gravity from Strings and Strings from Gravity",
         "body": "Ashoke Sen will deliver an IIT Kanpur Institute Lecture on Thursday 17 December 2026 at 17:00 in Lecture Hall 20 (L-20). All are cordially invited.",
         "link": ("https://hepiitk.github.io/nsm2026/schedule.html#public-talk", "Details"),
         },
     {
         "tag": "Conference",
+        "date": "15-19 Dec 2026",
         "title": "National Strings Meeting 2026",
         "body": "The NSM 2026 will be held from 15 December to 19 December 2026. The conference will take place at two venues on campus: the Outreach Auditorium and Lecture Hall 18 (L-18). ",
         "link": ("nsm2026", "Webpage and details"),
         },
     {
         "tag": "Symposium",
+        "date": "31 Jan 2026",
         "title": "In-House Symposium 2026",
         "body": "The group's in-house symposium was held on 31 January &amp; 1 February 2026.",
         "link": ("conferences.html#symposium-2026", "Schedule and details"),
     },
     {
         "tag": "Symposium",
+        "date": "22 Mar 2025",
         "title": "In-House Symposium 2025",
         "body": "The group's in-house symposium was held on 22 &amp; 23 March 2025.",
         "link": ("conferences.html#symposium-2025", "Schedule and details"),
     },
     {
         "tag": "Symposium",
+        "date": "2 Feb 2024",
         "title": "In-House Symposium 2024",
         "body": "The group's in-house symposium was held on 2 &amp; 3 February 2024.",
         "link": ("conferences.html#symposium-2024", "Schedule and details"),
     },
     {
         "tag": "New faculty",
+        "date": None,
         "title": "Welcome, Dr. Apratim Kaviraj",
         "body": "Dr. Kaviraj joins the group as an assistant professor. His research is "
                 "primarily dedicated to the conformal bootstrap and critical phenomena.",
@@ -66,6 +73,7 @@ NEWS = [
     },
     {
         "tag": "New faculty",
+        "date": None,
         "title": "Welcome, Dr. Sanmay Ganguly",
         "body": "Dr. Ganguly joins the group as an assistant professor. He is an experimental "
                 "high energy physicist and a leading expert in machine learning techniques.",
@@ -73,6 +81,7 @@ NEWS = [
     },
     {
         "tag": "New faculty",
+        "date": None,
         "title": "Welcome, Dr. Swagata Mukherjee",
         "body": "Dr. Mukherjee joins the group as an assistant professor. Her research covers "
                 "the high-level trigger in collider experiments, particle-flow reconstruction "
@@ -82,6 +91,7 @@ NEWS = [
     },
     {
         "tag": "Award",
+        "date": None,
         "title": "Humboldt Research Fellowship for Upalaparna Banerjee",
         "body": "Upalaparna Banerjee has been awarded a Humboldt Research Fellowship for "
                 "postdocs. Congratulations, Upala!",
@@ -89,12 +99,14 @@ NEWS = [
     },
     {
         "tag": "Placement",
+        "date": None,
         "title": "Suraj Prakash — postdoctoral offer from IFIC, Valencia",
         "body": "Suraj Prakash (graduate student) received a postdoctoral offer from IFIC, Valencia.",
         "link": None,
     },
     {
         "tag": "Placement",
+        "date": None,
         "title": "Shakeel Ur Rahaman — postdoctoral offer from IPPP, Durham",
         "body": "Shakeel Ur Rahaman (graduate student) received a postdoctoral offer from "
                 "IPPP, Durham.",
@@ -102,6 +114,7 @@ NEWS = [
     },
     {
         "tag": "Placement",
+        "date": None,
         "title": "Bidyut Dey — postdoctoral offer from INFN, Cosenza",
         "body": "Bidyut Dey (graduate student) received a postdoctoral offer from INFN, Cosenza.",
         "link": None,
@@ -117,12 +130,17 @@ NEWS_FUNDERS_IMG = "News/a39433749708ab3151f2293a95201dd1.jpg"
 # ==========================================================================
 
 
+def news_meta(n):
+    """The small line above a news title: the label, and the date if there is one."""
+    return f"{n['tag']} · {n['date']}" if n.get("date") else n["tag"]
+
+
 def build():
     items = []
     for n in NEWS:
         link = f'<p class="mt-0"><a href="{n["link"][0]}">{n["link"][1]} →</a></p>' if n["link"] else ""
         items.append(f"""        <li data-reveal>
-          <span class="meta">{n['tag']}</span>
+          <span class="meta">{news_meta(n)}</span>
           <h3>{n['title']}</h3>
           <p>{n['body']}</p>
           {link}
