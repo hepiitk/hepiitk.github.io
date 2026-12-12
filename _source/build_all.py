@@ -409,16 +409,15 @@ def build_index():
     if soon:
         e = soon[0]
         label = "Upcoming" if e["start"] > today else "Happening now"
-        more = (f'<a href="{e["website"]}" target="_blank" rel="noopener">Meeting website →</a>'
-                if e["website"] else f'<a href="conferences.html#{e["id"]}">Details →</a>')
-        event_card = f"""          <div class="card accent-gold" data-reveal>
+        # the whole card is one link to the event's card on the Conference page
+        event_card = f"""          <a class="card card--link accent-gold" href="conferences.html#{e['id']}" data-reveal>
             <span class="card__icon">{ICON['calendar']}</span>
             <span class="meta">{label} · {e['kind']}</span>
             <h3>{e['title']}</h3>
             <p><strong>{e['dates']}</strong></p>
             <p>{e['body']}</p>
-            <p class="mt-4">{more}</p>
-          </div>"""
+            <p class="mt-4" style="color:var(--accent);font-weight:600">Poster, programme &amp; details →</p>
+          </a>"""
     else:
         event_card = f"""          <div class="card accent-gold" data-reveal>
             <span class="card__icon">{ICON['news']}</span>
