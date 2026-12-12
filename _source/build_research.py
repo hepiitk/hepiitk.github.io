@@ -153,7 +153,7 @@ FIGURES = {
             "paper": "Relativistic Tidal Disruption in Black Hole and Wormhole Backgrounds",
             "arxiv": "2603.26442",
             "files": ["bh_late.png", "wh_late.png"],
-            "image": "Research/sarkar-2603-26442.webp",
+            "image": "research/sarkar-2603-26442.webp",
         },
         {
             "faculty": "Arjun Bagchi",
@@ -162,7 +162,7 @@ FIGURES = {
             "paper": "Carroll in Shallow Water",
             "arxiv": "2411.04190",
             "files": ["wave-bh.png"],
-            "image": "Research/bagchi-2411-04190.webp",
+            "image": "research/bagchi-2411-04190.webp",
         },
         {
             "faculty": "Gautam Sengupta",
@@ -171,7 +171,7 @@ FIGURES = {
             "paper": "Reflected entropy in BCFTs on a black hole background",
             "arxiv": "2311.17023",
             "files": ["Braneworld-eps-converted-to.png"],
-            "image": "Research/sengupta-2311-17023.webp",
+            "image": "research/sengupta-2311-17023.webp",
         },
         {
             "faculty": "Diptarka Das",
@@ -180,7 +180,7 @@ FIGURES = {
             "paper": "Classical string profile for a class of DDF amplitudes",
             "arxiv": "2506.23974",
             "files": ["figure.png"],
-            "image": "Research/das-2506-23974.webp",
+            "image": "research/das-2506-23974.webp",
         },
         # {
         #     "faculty": "Apratim Kaviraj",
@@ -189,7 +189,7 @@ FIGURES = {
         #     "paper": "Ising surface defects can get dirty",
         #     "arxiv": "2605.22628",
         #     "files": ["flowplot2.png"],
-        #     "image": "Research/kaviraj-2605-22628.webp",
+        #     "image": "research/kaviraj-2605-22628.webp",
         # },
         {
             "faculty": "Arjun Bagchi",
@@ -198,7 +198,7 @@ FIGURES = {
             "paper": "Black hole Near Horizons through the Looking Glass",
             "arxiv": "2602.20267",
             "files": ["Penrose.png"],
-            "image": "Research/bagchi-2602-20267.webp",
+            "image": "research/bagchi-2602-20267.webp",
         },
         # {
         #     "faculty": "Nilay Kundu",
@@ -207,7 +207,7 @@ FIGURES = {
         #     "paper": "Homothetic Killing horizons in generic Vaidya spacetimes",
         #     "arxiv": "2604.09760",
         #     "files": ["RNV_1_alt.png"],
-        #     "image": "Research/kundu-2604-09760.webp",
+        #     "image": "research/kundu-2604-09760.webp",
         # },
                 {
             "faculty": "Nilay Kundu",
@@ -217,7 +217,7 @@ FIGURES = {
             "paper": "Anti-de Sitter Space from Optimization of Path Integrals in Conformal Field Theories",
             "arxiv": "1703.00456",
             "files": ["pathintegral.png"],
-            "image": "Research/kundu-1703-00456.webp",
+            "image": "research/kundu-1703-00456.webp",
         },
         {
             "faculty": "Apratim Kaviraj",
@@ -227,7 +227,7 @@ FIGURES = {
                      "special transition",
             "arxiv": "2609.07841",
             "files": ["surface_critical_phase_diagram_final.png"],
-            "image": "Research/kaviraj-2609-07841.webp",
+            "image": "research/kaviraj-2609-07841.webp",
         },
         {
             "faculty": "Gautam Sengupta",
@@ -237,7 +237,7 @@ FIGURES = {
             "paper": "Holographic Entanglement Entropy in Janus deformed AdS3 Geometries",
             "arxiv": "2512.06374",
             "files": ["subsystem.png"],
-            "image": "Research/sengupta-2512-06374.webp",
+            "image": "research/sengupta-2512-06374.webp",
         },
         # {
         #     "faculty": "Diptarka Das",
@@ -247,7 +247,7 @@ FIGURES = {
         #              "Dimensions Greater than Two",
         #     "arxiv": "2311.13468",
         #     "files": ["fig5a.png"],
-        #     "image": "Research/das-2311-13468.webp",
+        #     "image": "research/das-2311-13468.webp",
         # },
         {
             "faculty": "Tapobrata Sarkar",
@@ -256,7 +256,7 @@ FIGURES = {
             "paper": "Tidal disruptions of close white dwarf binaries by intermediate mass black holes",
             "arxiv": "2508.03463",
             "files": ["clump_1.png", "clump_2.png", "clump_3.png"],
-            "image": "Research/sarkar-2508-03463.webp",
+            "image": "research/sarkar-2508-03463.webp",
         },
         {
             "faculty": "Arjun Bagchi",
@@ -265,7 +265,7 @@ FIGURES = {
             "paper": "The Tensionless Lives of Null Strings",
             "arxiv": "2601.20959",
             "files": ["String_wrapping_blackhole.png"],
-            "image": "Research/bagchi-2601-20959.webp",
+            "image": "research/bagchi-2601-20959.webp",
         },
     ],
     
@@ -278,7 +278,7 @@ FIGURES = {
             "paper": "Gravitational transverse momentum distribution of proton",
             "arxiv": "2604.03832",
             "files": ["pkd.png", "pku.png"],
-            "image": "Research/chakrabarti-2604-03832.webp",
+            "image": "research/chakrabarti-2604-03832.webp",
         },
         {
             "faculty": "Joydeep Chakrabortty",
@@ -287,7 +287,7 @@ FIGURES = {
             "paper": "Polyakov Loops Tame Phase Transitions",
             "arxiv": "2607.06203",
             "files": ["barrier_with_bosons.png", "phases_with_bosons_grid.png"],
-            "image": "Research/chakrabortty-2607-06203.webp",
+            "image": "research/chakrabortty-2607-06203.webp",
         },
         {
             "faculty": "Sabyasachi Chakraborty",
@@ -296,7 +296,7 @@ FIGURES = {
             "paper": "Feasibility of ultrarelativistic bubbles in SMEFT",
             "arxiv": "2402.02914",
             "files": ["sensitivity-curve.png"],
-            "image": "Research/chakraborty-2402-02914.webp",
+            "image": "research/chakraborty-2402-02914.webp",
         },
         {
             "faculty": "Debtosh Chowdhury",
@@ -305,7 +305,7 @@ FIGURES = {
             "paper": "Dark matter cooling during early matter-domination boosts sub-earth halos",
             "arxiv": "2408.08360",
             "files": ["powervsk_paper.png"],
-            "image": "Research/chowdhury-2408-08360.webp",
+            "image": "research/chowdhury-2408-08360.webp",
         },
         {
             "faculty": "Kaushik Bhattacharya",
@@ -314,7 +314,7 @@ FIGURES = {
             "paper": "A Potential Black Hole Mimicker From Non-Minimal Coupling",
             "arxiv": "2606.19291",
             "files": ["Vz_vs_Z.png"],
-            "image": "Research/bhattacharya-2606-19291.webp",
+            "image": "research/bhattacharya-2606-19291.webp",
         },
         {
             "faculty": "Dipankar Chakrabarti",
@@ -323,7 +323,7 @@ FIGURES = {
             "paper": "Gluon gravitational form factors of the proton in a light-front spectator model",
             "arxiv": "2503.12574",
             "files": ["2Dmassdistribution.png", "2Dangulardistribution.png"],
-            "image": "Research/chakrabarti-2503-12574.webp",
+            "image": "research/chakrabarti-2503-12574.webp",
         },
         {
             "faculty": "Joydeep Chakrabortty",
@@ -332,7 +332,7 @@ FIGURES = {
             "paper": "Higher-dimensional operators and Polyakov loop in hot Scalar QED from the heat kernel",
             "arxiv": "2606.09779",
             "files": ["TcPolyakov.png", "alphaPolyakov.png"],
-            "image": "Research/chakrabortty-2606-09779.webp",
+            "image": "research/chakrabortty-2606-09779.webp",
         },
         {
             "faculty": "Sabyasachi Chakraborty",
@@ -341,7 +341,7 @@ FIGURES = {
             "paper": "Photoproduction of heavy QCD axions in supernovae",
             "arxiv": "2403.12169",
             "files": ["plot_axion_final.png"],
-            "image": "Research/chakraborty-2403-12169.webp",
+            "image": "research/chakraborty-2403-12169.webp",
         },
         {
             "faculty": "Debtosh Chowdhury",
@@ -350,7 +350,7 @@ FIGURES = {
             "paper": "Ultralight dark matter explanation of NANOGrav observations",
             "arxiv": "2311.10148",
             "files": ["param_g_m_updated.png"],
-            "image": "Research/chowdhury-2311-10148.webp",
+            "image": "research/chowdhury-2311-10148.webp",
         },
         {
             "faculty": "Kaushik Bhattacharya",
@@ -359,7 +359,7 @@ FIGURES = {
             "paper": "Dynamical systems approach to Cold and Warm Inflation within slow-roll and beyond",
             "arxiv": "2504.10454",
             "files": ["phase_crwi.png"],
-            "image": "Research/bhattacharya-2504-10454.webp",
+            "image": "research/bhattacharya-2504-10454.webp",
         },
     ],
 
@@ -373,7 +373,7 @@ FIGURES = {
                      "GNNShap, and GradCAM for Jet Tagging in the Lund Jet Plane",
             "arxiv": "2604.25885",
             "files": ["raw_lund_plane_qcd.png", "raw_lund_plane_hcc.png", "raw_lund_plane_tbqq.png"],
-            "image": "Research/ganguly-2604-25885.webp",
+            "image": "research/ganguly-2604-25885.webp",
         },
         {
             "faculty": "Navaneeth Poonthottathil",
@@ -383,7 +383,7 @@ FIGURES = {
                      "Interaction Experiment: Part I",
             "arxiv": "2510.26050",
             "files": ["annieschematic.png"],
-            "image": "Research/poonthottathil-2510-26050-detector.webp",
+            "image": "research/poonthottathil-2510-26050-detector.webp",
         },
         {
             "faculty": "Swagata Mukherjee",
@@ -393,7 +393,7 @@ FIGURES = {
                      "searches in FCC-hh",
             "arxiv": "2610.05104",
             "files": ["Bprime_reach_10_percent.png"],
-            "image": "Research/mukherjee-2610-05104.webp",
+            "image": "research/mukherjee-2610-05104.webp",
         },
         {
             "faculty": "Sanmay Ganguly",
@@ -402,7 +402,7 @@ FIGURES = {
             "paper": "Mechanistic interpretability of a particle-based top-jet tagger",
             "arxiv": "2605.09881",
             "files": ["fig55n_circuit.png"],
-            "image": "Research/ganguly-2605-09881.webp",
+            "image": "research/ganguly-2605-09881.webp",
         },
         {
             "faculty": "Swagata Mukherjee",
@@ -412,7 +412,7 @@ FIGURES = {
                      "in proton-proton collisions at √s = 13 TeV",
             "arxiv": "2610.00995",
             "files": ["Figure_009-a.png", "Figure_009-b.png"],
-            "image": "Research/mukherjee-2610-00995.webp",
+            "image": "research/mukherjee-2610-00995.webp",
         },
         {
             "faculty": "Navaneeth Poonthottathil",
@@ -422,7 +422,7 @@ FIGURES = {
                      "Interaction Experiment: Part I",
             "arxiv": "2510.26050",
             "files": ["eta3.png"],
-            "image": "Research/poonthottathil-2510-26050-event.webp",
+            "image": "research/poonthottathil-2510-26050-event.webp",
         },
         {
             "faculty": "Swagata Mukherjee",
@@ -431,7 +431,7 @@ FIGURES = {
             "paper": "Hunting long-lived doubly charged scalars at the HL-LHC",
             "arxiv": "2608.27251",
             "files": ["summary_limits_Yukawa_revised_2.png"],
-            "image": "Research/mukherjee-2608-27251.webp",
+            "image": "research/mukherjee-2608-27251.webp",
         },
         {
             "faculty": "Swagata Mukherjee",
@@ -441,7 +441,7 @@ FIGURES = {
                      "states in proton-proton collisions at √s = 13 and 13.6 TeV",
             "arxiv": "2610.04782",
             "files": ["Figure_003.png"],
-            "image": "Research/mukherjee-2610-04782.webp",
+            "image": "research/mukherjee-2610-04782.webp",
         },
     ],
 
