@@ -688,7 +688,7 @@ def fetch_figures(force=False):
 
     # pictures in assets/research that no slide uses any more
     used = {os.path.basename(f["image"]) for area in FIGURES.values() for f in area}
-    folder = os.path.join(OUT, IMG_DIR, "Research")
+    folder = os.path.join(OUT, IMG_DIR, "research")
     unused = sorted(n for n in os.listdir(folder) if n.endswith(".webp") and n not in used) \
         if os.path.isdir(folder) else []
     if unused:
