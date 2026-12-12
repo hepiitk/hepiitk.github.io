@@ -1112,7 +1112,7 @@ code, kbd, samp {
 .figure:has(img[data-failed]) { display: none; }
 
 /* Home page: the wide group photo, cropped to a banner shape */
-.figure--banner img { aspect-ratio: 5 / 2; object-fit: cover; object-position: center 40%; }
+.figure--banner img { aspect-ratio: 5 / 2; object-fit: cover; object-position: center 80%; }
 @media (max-width: 640px) { .figure--banner img { aspect-ratio: 3 / 2; } }
 
 /* Home page: "Around the group", a row of four photos (two per row on phones) */
