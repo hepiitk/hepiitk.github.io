@@ -373,7 +373,7 @@ def build_index():
     from build_members import FACULTY, POSTDOCS, STUDENTS, ALUMNI
     from build_news import NEWS, news_meta
     from build_research import THRUSTS
-    from build_conferences import EVENTS
+    from build_conferences import EVENTS, status, date_attrs, STATUS_LABEL
 
     cards = []
     for t in THRUSTS:
@@ -399,33 +399,40 @@ def build_index():
           {link}
         </li>""")
 
-    # Top card on the right: the next meeting from EVENTS (build_conferences.py),
-    # shown from now until a week after it starts. With nothing coming up it is
-    # the general in-house symposium card instead.
-    today = datetime.date.today().isoformat()
-    week_ago = (datetime.date.today() - datetime.timedelta(days=7)).isoformat()
-    soon = sorted((e for e in EVENTS if len(e["start"]) == 10 and e["start"] >= week_ago),
-                  key=lambda e: e["start"])
-    if soon:
-        e = soon[0]
-        label = "Upcoming" if e["start"] > today else "Happening now"
-        # the whole card is one link to the event's card on the Conference page href="conferences.html#{e['id']}"
-        event_card = f"""          <a class="card card--link accent-gold" href="conferences.html" data-reveal>
+    # Top card on the right: a meeting from EVENTS (build_conferences.py).
+    #   before its first day        -> "Upcoming"
+    #   from its first to last day  -> "Happening now"
+    #   up to two weeks after       -> "Recently held"
+    # Something still to come wins over something just finished; with neither it
+    # is the general in-house symposium card. Every meeting that could still be
+    # shown is written into the page (the others hidden), and assets/js/events.js
+    # picks the right one, with the right label, on the day someone visits — so
+    # the box changes by itself, without a rebuild.
+    candidates = sorted((ev for ev in EVENTS if status(ev) in ("upcoming", "now", "recent")),
+                        key=lambda ev: ev["start"])
+    coming = [ev for ev in candidates if status(ev) in ("upcoming", "now")]
+    just_held = [ev for ev in candidates if status(ev) == "recent"]
+    chosen = coming[0] if coming else (just_held[-1] if just_held else None)
+
+    boxes = []
+    for e in candidates:
+        hide = "" if e is chosen else " hidden"
+        boxes.append(f"""          <a class="card card--link accent-gold" href="conferences.html#{e['id']}"{date_attrs(e)} data-event-card data-reveal{hide}>
             <span class="card__icon">{ICON['calendar']}</span>
-            <span class="meta">{label} · {e['kind']}</span>
+            <span class="meta" data-event-label data-kind="{e['kind']}">{STATUS_LABEL[status(e)]} · {e['kind']}</span>
             <h3>{e['title']}</h3>
             <p><strong>{e['dates']}</strong></p>
             <p>{e['body']}</p>
             <p class="mt-4" style="color:var(--accent);font-weight:600">Poster, programme &amp; details →</p>
-          </a>"""
-    else:
-        event_card = f"""          <div class="card accent-gold" data-reveal>
+          </a>""")
+    boxes.append(f"""          <div class="card accent-gold" data-event-fallback data-reveal{" hidden" if chosen else ""}>
             <span class="card__icon">{ICON['news']}</span>
             <h3>In-house symposium</h3>
             <p>The group meets every year for a two-day in-house symposium where every
                subgroup presents its current work.</p>
             <p class="mt-4"><a href="conferences.html">Past &amp; upcoming meetings →</a></p>
-          </div>"""
+          </div>""")
+    event_card = "\n".join(boxes)
 
     # the wide group photo, and the row of photos under the news
     photo = ""
@@ -554,7 +561,8 @@ def build_index():
 {gallery}"""
     body += footer().replace(
         '<script src="assets/js/app.js" defer></script>',
-        '<script src="assets/js/app.js" defer></script>\n<script src="assets/js/collider.js" defer></script>')
+        '<script src="assets/js/app.js" defer></script>\n<script src="assets/js/collider.js" defer></script>\n'
+        '<script src="assets/js/events.js" defer></script>')
     write("index.html", body)
 
 
