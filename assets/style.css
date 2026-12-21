@@ -1653,3 +1653,7 @@ code, kbd, samp {
   .person, .timeline > li, .alumni li, .thrust { break-inside: avoid; }
   .js [data-reveal] { opacity: 1 !important; transform: none !important; }
 }
+
+/* Anything marked hidden stays hidden, even where a class sets "display"
+   (the Home page keeps spare meeting boxes hidden; assets/js/events.js swaps them) */
+[hidden] { display: none !important; }

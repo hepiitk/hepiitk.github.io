@@ -173,14 +173,21 @@
           <a class="btn btn--ghost mt-4" href="news.html">All news &amp; openings <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
         <div class="stack">
-          <a class="card card--link accent-gold" href="conferences.html" data-reveal>
+          <a class="card card--link accent-gold" href="conferences.html#nsm-2026" data-start="2026-12-15" data-end="2026-12-19" data-event-card data-reveal>
             <span class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
-            <span class="meta">Upcoming · Conference</span>
+            <span class="meta" data-event-label data-kind="Conference">Recently held · Conference</span>
             <h3>National Strings Meeting (NSM) 2026</h3>
             <p><strong>15-19 December 2026</strong></p>
             <p>The 2026 NSM is hosted by the String theory group at the Department of Physics, Indian Institute of Technology Kanpur.</p>
             <p class="mt-4" style="color:var(--accent);font-weight:600">Poster, programme &amp; details →</p>
           </a>
+          <div class="card accent-gold" data-event-fallback data-reveal hidden>
+            <span class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h12a1 1 0 0 1 1 1v13H5a1 1 0 0 1-1-1z"/><path d="M17 9h2a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-2M7 9h6M7 13h6M7 17h4"/></svg></span>
+            <h3>In-house symposium</h3>
+            <p>The group meets every year for a two-day in-house symposium where every
+               subgroup presents its current work.</p>
+            <p class="mt-4"><a href="conferences.html">Past &amp; upcoming meetings →</a></p>
+          </div>
           <div class="card accent-maroon" data-reveal>
             <span class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
             <h3>Seminars &amp; journal clubs</h3>
@@ -252,5 +259,6 @@
 </footer>
 <script src="assets/js/app.js" defer></script>
 <script src="assets/js/collider.js" defer></script>
+<script src="assets/js/events.js" defer></script>
 </body>
 </html>

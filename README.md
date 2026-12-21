@@ -53,10 +53,13 @@ _source/                  The five scripts that write the pages above
 
 assets/style.css    The design: colours, fonts, spacing, layout (all pages share it)
 assets/js/          The small scripts that make things move (menu, search,
-                    slideshows, the Home page animation). You rarely need to touch them.
+                    slideshows, the Home page animation) and events.js, which keeps
+                    the meeting box on the Home page up to date. You rarely need to touch them.
 assets/Members/     Member photos, named after the person: priya-nair.webp
-assets/ConferenceWorkshop/   Symposium posters: symposium-2026.webp
-assets/Research/    Figures for the Research slideshows (made by build_research.py --figures)
+assets/home/        Home page photos: the group photo and "Around the group"
+assets/conferences/ Posters of symposia, conferences and workshops: symposium-2026.webp
+assets/research/    Figures for the Research slideshows (made by build_research.py --figures)
+assets/News/        The funding-logos picture on the News page
 assets/img/         Line drawings beside page titles and on the Home page cards
 .gitignore          Tells Git to ignore Python's __pycache__ folder and stray .DS_Store files
 ```
@@ -521,6 +524,7 @@ Find `NEWS = [` and paste a new block **at the top**, because the list is newest
 NEWS = [
     {
         "tag": "Award",
+        "date": "10 Dec 2026",
         "title": "Humboldt Research Fellowship for Rahul Verma",
         "body": "Rahul Verma has been awarded a Humboldt Research Fellowship "
                 "for postdocs. Congratulations, Rahul!",
@@ -532,6 +536,8 @@ NEWS = [
 ```
 
 - `"tag"`: the small label above the title: *Symposium*, *New faculty*, *Award*, *Placement*…
+- `"date"`: shown after the label, e.g. *AWARD · 10 DEC 2026*. Write it the way it
+  should appear (`"10 Dec 2026"`, `"15–19 Dec 2026"`, `"Aug 2025"`), or `None` for no date.
 - `"body"`: a long text can be split across lines like above. Each piece in its own
   quotes, with a **space before the closing quote** so words don't run together.
 - `"link"`: `None`, or a button under the item written as `("address", "button text")`, e.g.
@@ -551,58 +557,85 @@ Search for `Postdoctoral positions` and edit the sentences or the link there.
 
 ---
 
-### 3.3 Conferences and symposia — `_source/build_conferences.py`
+### 3.3 Conferences, workshops and symposia — `_source/build_conferences.py`
 
 Builds `conferences.html`, then refreshes `index.html`.
 
-#### Add next year's in-house symposium
+Every meeting the group organises (in-house symposium, conference, workshop,
+school…) is one `{ … }` block in **`EVENTS = [`**, all in the same form. The page
+shows them **newest first, sorted by `start`**, so a new block can go anywhere in
+the list; the top is easiest to find.
 
-1. Put the poster in `assets/ConferenceWorkshop/`, named `symposium-2027.webp`.
-2. In `SYMPOSIA = [`, copy the **first** `{ … },` block and paste it **above** it:
+#### Add a meeting
+
+1. Shrink the poster (see [3.7](#37-photos-and-images)) and put it in
+   `assets/conferences/`, e.g. `symposium-2027.webp`. No poster? Skip this step.
+2. Copy any block in `EVENTS`, paste it at the top and fill it in:
 
 ```python
-SYMPOSIA = [
+EVENTS = [
     {
-        "year": "2027",
-        "poster": "symposium-2027.webp",
-        "title": "In-House Symposium 2027",
+        "kind": "Symposium",
+        "id": "symposium-2027",
+        "start": "2027-01-29",
+        "end": "2027-01-30",
         "dates": "29 &amp; 30 January 2027",
+        "title": "In-House Symposium 2027",
         "body": "The HEP group at IIT Kanpur is organising an in-house symposium. Join us!",
+        "poster": "symposium-2027.webp",
+        "website": None,
         "sheet": "1AbCdEfGhIjKlMnOpQrStUvWxYz0123456789abcdef",
         "gid": None,
         "highlight": True,
         "open": False,
     },
-    {
-        "year": "2026",
-        …
-        "highlight": False,      ← switch the previous year's highlight off
+    …the other meetings stay as they are…
 ```
+
+3. Run `python3 _source/build_conferences.py`.
 
 | Field | Meaning |
 |---|---|
-| `year` | Shown in the badge. Also makes the page address `conferences.html#symposium-2027`, which news items can link to. |
-| `poster` | Just the **file name** of the poster in `assets/ConferenceWorkshop/`. Clicking the poster opens it full size. |
-| `dates` | Free text; write `&` as `&amp;`. |
-| `sheet` | The programme's Google Sheet ID: the long code in its address, `docs.google.com/spreadsheets/d/`**`THIS-PART`**`/edit`. |
+| `kind` | Shown in the badge: `"Symposium"`, `"Conference"`, `"Workshop"`, `"School"`… |
+| `id` | The card's page address, `conferences.html#symposium-2027`. News items and the Home page link to it. Lowercase, hyphens, **no spaces**, and different for every meeting. |
+| `start` | The first day as `"YYYY-MM-DD"`. It puts the meetings in order, and with `end` it decides when the meeting appears in the Home page box (below). If you only know the month or year, `"2027-01"` or `"2027"` also works, but then the meeting never appears in that box. |
+| `end` | The last day as `"YYYY-MM-DD"` for a meeting of several days. Leave the line out for a one-day meeting. |
+| `dates` | The dates as they should appear on the page; write `&` as `&amp;`. |
+| `title`, `body` | The heading of the card and one or two sentences under it. |
+| `poster` | Just the **file name** of the poster in `assets/conferences/`, or `None`. Clicking a poster opens it full size; without one, the text uses the full width. |
+| `website` | The meeting's own web page (adds a **Meeting website** button), or `None`. |
+| `sheet` | The programme's Google Sheet ID: the long code in its address, `docs.google.com/spreadsheets/d/`**`THIS-PART`**`/edit`. It adds the **Schedule in Drive** button and the **Show the programme** bar. `None` if there is no sheet. |
 | `gid` | If the programme is on a **later tab** of the sheet, the number after `#gid=` in the address, in quotes (`"1929783250"`). Otherwise `None`. |
-| `highlight` | `True` gives the badge the maroon colour. Use it for the newest edition only. |
-| `open` | `True` shows the programme unfolded when the page opens; `False` keeps it behind the **Show the programme** button. |
+| `highlight` | `True` gives the badge the maroon colour. |
+| `open` | `True` shows the programme unfolded when the page opens; `False` keeps it behind the **Show the programme** bar. |
 
 > The schedule sheet must be shared on Google as **"Anyone with the link — Viewer"**,
 > or it shows up blank on the site.
 
-#### Add a conference or workshop
+#### The Home page box changes by itself
 
-In `CONFERENCES = [`, add a line (newest first):
+The box at the top right of the Home page shows a meeting from `EVENTS`, and
+**changes on its own as the days pass**, using `start` and `end`. Nobody needs to
+edit or rebuild anything for it:
 
-```python
-    ("Strings Attached 3.0", "2027",
-     "The third edition of the group's string theory meeting.",
-     "https://sites.google.com/view/…"),
-```
+| When (in India) | The box shows |
+|---|---|
+| before the first day | **Upcoming** · the next meeting |
+| from the first to the last day | **Happening now** · that meeting |
+| up to two weeks after the last day | **Recently held** · that meeting |
+| after that | the next upcoming meeting, or the general *In-house symposium* box |
 
-The four parts are: name, year, one-line description, meeting website.
+A meeting still to come always wins over one that has just ended. The whole box
+links to the meeting's card on the Conference page. The Conference page itself
+has no status labels: it lists every meeting, newest first.
+
+How it works: the build writes each meeting's dates into the page, and
+`assets/js/events.js` compares them with today's date every time someone opens it.
+To show "Recently held" for longer or shorter, change `RECENT_DAYS = 14` in **both**
+`_source/build_conferences.py` and `assets/js/events.js`, then rebuild.
+
+> One thing does need a rebuild: a meeting **added** to `EVENTS` only appears
+> once you run the script and push, as with every other change.
 
 ---
 
@@ -642,7 +675,7 @@ the arrow buttons, the arrow keys or a swipe, and pause it. One slide is one blo
             "paper": "Title of the paper",
             "arxiv": "2604.03832",
             "files": ["pkd.png", "pku.png"],
-            "image": "Research/nair-2604-03832.webp",
+            "image": "research/nair-2604-03832.webp",
         },
         …
 ```
@@ -667,7 +700,7 @@ order the figures appear in the paper. Firefox shows it as a tidy list; in
 other browsers use the **Raw Data** or **Pretty Print** view.
 
 **Making the pictures.** One command downloads every figure that isn't in
-`assets/Research/` yet, trims and shrinks it to WebP, then rebuilds the page:
+`assets/research/` yet, trims and shrinks it to WebP, then rebuilds the page:
 
 ```bash
 python3 _source/build_research.py --figures
@@ -679,7 +712,7 @@ it unpacks the paper's source files from arXiv and converts the matching `.pdf`,
 `.eps` or `.png` itself (this needs `poppler-utils` and `ghostscript`, see
 [1.2](#12-install-the-tools)). To replace a picture, delete its `.webp` and run
 the command again, or add `--force` to re-download all of them. At the end it
-lists any pictures in `assets/Research/` that no slide uses any more, so you
+lists any pictures in `assets/research/` that no slide uses any more, so you
 can delete them.
 
 - **Look at every new picture before you push.** Open `research.html` and step
@@ -688,7 +721,7 @@ can delete them.
 - A slide whose picture doesn't exist yet is **left out of the page**, and an area
   with no pictures at all shows its line drawing instead.
 - **To remove a slide**, delete its block, run the script, and delete its `.webp`.
-- Commit the new files in `assets/Research/` together with `research.html`.
+- Commit the new files in `assets/research/` together with `research.html`.
 - To change how long each slide stays up, edit `CAROUSEL_DELAY = 6000`
   (milliseconds) at the top of `assets/js/carousel.js`.
 
@@ -706,11 +739,41 @@ parts every page shares. The file is divided into numbered sections; use
 | Group e-mail, phone, site name, the menu | **1. SITE-WIDE SETTINGS** | `EMAIL`, `PHONE`, `SITE_NAME`, `NAV` (they appear on every page) |
 | The line drawings beside page titles | **2b. IMAGES** | `ART` (see below) |
 | Home page heading and welcome text | **4. HOME PAGE** | the `<h1>` and the text inside `<p class="lede dropcap">` in `build_index()`. Keep `<em>…</em>` round the words you want in maroon italic. |
+| Home page photos | **2b. IMAGES** | `GROUP_PHOTO`, `GALLERY`, `GALLERY_NOTE` (see below) |
 | Seminars page text or links | **6. SEMINARS PAGE** | the text inside `build_seminars()` |
 | Editor team | **7. CONTACT PAGE** | `EDITORS`: one editor is `("Name", "email@iitk.ac.in"),` |
 
-The Home page's member counts, latest news and research areas are filled in
-automatically from the other scripts, so you don't edit those here.
+The Home page's member counts, latest news, research areas and the meeting box
+at the top right are filled in automatically from the other scripts, so you don't
+edit those here. (The meeting box is explained in [3.3](#the-home-page-box-changes-by-itself).)
+
+#### Photos on the Home page
+
+Two places on the Home page show photos from `assets/home/`. Both are set near
+the top of `build_all.py`, just under `IMG_DIR`:
+
+```python
+GROUP_PHOTO = ("home/group-2025.webp", "The HEP group at IIT Kanpur, March 2025")
+GALLERY = [
+    ("home/posters-1.webp", "A student explaining a poster"),
+    ("home/posters-2.webp", "A discussion in front of a poster"),
+    ("home/posters-3.webp", "Students gathered round a poster"),
+    ("home/posters-4.webp", "A faculty member reading a poster"),
+]
+GALLERY_NOTE = "Poster session, March 2025"
+```
+
+- **`GROUP_PHOTO`**: one wide photo between the numbers and *What we work on*:
+  the file, then the caption under it. On computers it is cropped to a banner
+  shape, so choose a photo with everyone in the middle. `None` = no photo.
+- **`GALLERY`**: the *Around the group* row under the news, **up to four** photos:
+  the file, then a short description for visitors who can't see it.
+  `GALLERY_NOTE` is the small line beside the heading. `[]` = no row.
+- A photo whose file is missing simply doesn't appear, so nothing breaks while
+  you are still adding them. To change a photo, replace the file with one of the
+  same name, or change the name here and run `python3 _source/build_all.py`.
+
+Shrink every photo first (see [3.7](#37-photos-and-images)).
 
 > **Seminars** themselves come from the group's Google Calendar
 > (`hepiitk@gmail.com`). To add or change a seminar, **edit the Google Calendar,
@@ -808,8 +871,15 @@ The result is `assets/Members/priya-nair.webp`. Check its size with
 the `hepiitk.github.io` folder so you don't commit it by accident.
 
 - **Several photos at once:** `mogrify -path assets/Members -resize 600x600\> -quality 85 -format webp *.jpg`
-- **A symposium poster:** keep it larger so the text stays readable:
-  `mogrify -path assets/ConferenceWorkshop -resize 1600x1600\> -quality 85 -format webp symposium-2027.jpg`
+- **A poster:** keep it larger so the text stays readable:
+  `mogrify -path assets/conferences -resize 1600x1600\> -quality 85 -format webp symposium-2027.jpg`
+- **A Home page photo with a new name**, straight from the camera file. `convert`
+  is part of ImageMagick; `-strip` removes the camera data, including the location:
+  ```bash
+  convert DSC_0880.JPG -auto-orient -strip -resize '1800x1800>' -quality 82 assets/home/group-2025.webp
+  convert DSC_0858.JPG -auto-orient -strip -resize '900x900>'   -quality 80 assets/home/posters-1.webp
+  ```
+  The group photo is kept larger (1800 px) because it spans the page.
 
 All options are explained on the ImageMagick page: <https://imagemagick.org/mogrify/>
 
@@ -820,14 +890,19 @@ All options are explained on the ImageMagick page: <https://imagemagick.org/mogr
 2. **Name it after the person or event, in lowercase, with hyphens and no spaces**:
    `priya-nair.webp`, `symposium-2027.webp`. All existing files follow this pattern,
    so you can always tell whose photo a file is.
-3. Make sure it is in the right folder (`assets/Members/` for people,
-   `assets/ConferenceWorkshop/` for posters).
-4. Write **exactly** that file name in the `"photo"` / `"poster"` field and re-run the script.
+3. Make sure it is in the right folder: `assets/Members/` for people,
+   `assets/conferences/` for posters, `assets/home/` for Home page photos.
+4. Write **exactly** that file name in the `"photo"` / `"poster"` field (or in
+   `GROUP_PHOTO` / `GALLERY`) and re-run the script.
 
 > ⚠️ **Capital letters matter.** Linux and GitHub Pages treat `Priya-Nair.webp`
 > and `priya-nair.webp` as **different files**. If a photo shows only
 > **initials**, check the capital letters and the extension (`.webp` vs `.jpg`)
 > in both the file name and the script.
+
+> **Renaming a folder only by its capital letters** (for example `Research` →
+> `research`)? Git may not notice. Do it through Git, in two steps:
+> `git mv assets/Research assets/tmp && git mv assets/tmp assets/research`
 
 Remember to **commit the image file too**. It appears under **Changes** with a **U** (untracked).
 
@@ -863,7 +938,9 @@ Nothing was written, so the site is unchanged. Python tells you the **file** and
 | `SyntaxError: closing parenthesis ']' does not match …` or `'{' was never closed` | A missing `}`, `)` or `]` |
 | `NameError: name 'none' is not defined` | `None`, `True`, `False` must start with a capital letter |
 | `KeyError: 'name'` (or another field) | A block is missing that field, or its name is misspelt (`"Name"` instead of `"name"`). Copy a complete block. |
-| `ValueError: not enough values to unpack` | A `( … )` line in `CONFERENCES` or `EDITORS` has too few parts |
+| `ValueError: not enough values to unpack` | A `( … )` line in `EDITORS` has too few parts |
+| `build_conferences.py: … "start" must look like "2026-01-31"` (or `"end"`) | A date in `EVENTS` is written differently, or `end` is before `start` |
+| `build_conferences.py: two events have the id …` | Two meetings in `EVENTS` have the same `id`; make them different |
 | `FAILED … is not among the paper's figures` (from `--figures`) | The name in `"files"` doesn't match INSPIRE-HEP's file name exactly. Check it at the INSPIRE address in [3.4](#34-research--_sourcebuild_researchpy). |
 
 For the last two, the line number points into the page-building code lower
@@ -906,10 +983,55 @@ the files, so you can fix them and commit again.
 Every earlier version is kept on GitHub (open the file on GitHub → **History**),
 so nothing is ever truly lost.
 
-### "Push was rejected" / "Updates were rejected because the remote contains work…"
+### "I pushed before pulling" / "Push was rejected"
 
-Someone else pushed to `web` while you were working. Click **⋯ → Pull**, then
-**Sync Changes** again. Usually that's all it takes.
+You forgot Step 1 and started on an old copy, and meanwhile another editor
+pushed to `web`. **Nothing is lost, and you can't overwrite their work by
+accident:** GitHub refuses a push that would throw away commits you don't have
+yet. You'll see something like:
+
+- VS Code: *"Can't push refs to remote. Try running 'Pull' first to integrate your changes."*
+- Terminal: `! [rejected] web -> web (fetch first)` … *"Updates were rejected because
+  the remote contains work that you do not have locally."*
+
+**Fix it in VS Code:**
+
+1. **Source Control → ⋯ → Pull.** Git brings in their commits and combines them
+   with yours.
+2. **If Git reports a conflict**, follow [Merge conflict](#merge-conflict) below,
+   then come back to step 3.
+3. **Rebuild:** `python3 _source/build_all.py`. You both rebuilt `.html` pages from
+   different versions of the scripts; running the build once more makes every page
+   match the combined scripts, so both your change and theirs are on it.
+4. If that changed any files, commit them (e.g. `Rebuild after pull`).
+5. **Sync Changes.** This time the push goes through. Carry on with Step 7.
+
+**The same in a terminal:**
+
+```bash
+git pull                          # bring in their commits and combine them with yours
+python3 _source/build_all.py      # make every page match the combined scripts
+git add .
+git commit -m "Rebuild after pull"   # only if the build changed something
+git push
+```
+
+- If `git pull` stops with *"You have divergent branches…"*, run
+  `git config --global pull.rebase false` once (see [1.3](#13-tell-git-who-you-are))
+  and pull again.
+- **Never force-push** (`git push --force`, or **Force Push** in VS Code) to make
+  the error go away. It replaces what is on GitHub with your copy and deletes the
+  other editors' commits. GitHub blocks it on `main`; admins can block it on `web`
+  too with a ruleset that has **Block force pushes** ticked.
+- **Someone force-pushed and other editors' commits vanished from `web`?** They
+  still exist on the computers of the people who made them. Each of them should
+  **Pull** (Git combines the forced copy with their own commits) and then **Sync
+  Changes**: that puts their commits back on GitHub. Then rebuild and push once more.
+- **Already merged into `main`?** A pull request merges commits, not whole files,
+  so other editors' changes stay unless a conflict was resolved by throwing theirs
+  away. Check the live site; if something of theirs has gone, open the merged pull
+  request and click **Revert** (see [I already pushed a mistake](#i-already-pushed-a-mistake)),
+  then redo your change on an up-to-date copy.
 
 ### "Push declined … Changes must be made through a pull request" (GH013)
 
@@ -970,10 +1092,11 @@ letters** and the **extension**. See [3.7](#37-photos-and-images).
 |---|---|
 | people, photos, alumni | `python3 _source/build_members.py` |
 | news, PMRF, positions | `python3 _source/build_news.py` |
-| symposia, conferences | `python3 _source/build_conferences.py` |
+| symposia, conferences, workshops | `python3 _source/build_conferences.py` |
 | research areas or their figure slideshows | `python3 _source/build_research.py` (add `--figures` to download new figures) |
 | anything in `build_all.py` (menu, footer, e-mail, phone, Home text, Seminars, Contact, drawings list), or not sure | `python3 _source/build_all.py` |
 | `assets/style.css`, a file in `assets/js/`, or a drawing in `assets/img/` | nothing, just save and refresh |
+| nothing, but a meeting has started or ended | nothing: the Home page box updates by itself |
 
 The first four also refresh the Home page (`index.html`) every time.
 
@@ -1038,7 +1161,8 @@ git switch web
 - [ ] I previewed the page in a browser and it looks right.
 - [ ] New photos are shrunk to WebP (tens of KB, not MB), show on the page (not initials), and their file names are lowercase.
 - [ ] I'm not committing the large original photo (`.jpg` / `.png`).
-- [ ] New research figures look right in their slideshow, and unused ones are deleted from `assets/Research/`.
+- [ ] New research figures look right in their slideshow, and unused ones are deleted from `assets/research/`.
+- [ ] New meetings in `EVENTS` have a `start` date (and an `end` date if they last several days) and an `id` without spaces.
 - [ ] I'm committing the `.py` file, the `.html` file(s) it wrote, and any new images.
 - [ ] My commit message says what I changed.
 - [ ] After pushing, I opened (or reused) the pull request into `main`, checked
