@@ -388,7 +388,7 @@ STUDENTS = [
         "name": "Saurabh Rai",
         "photo": "saurabh-rai.webp",
         "web": None,
-        "inspire": None,
+        "inspire": "2963946",
     },
     {
         "name": "Sandipan Rakshit",
