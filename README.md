@@ -17,13 +17,34 @@ website before. Read [How the site is published](#how-the-site-is-published) and
 get set up. After that you only need Part 2 (the everyday routine) and Part 3
 (how to update each page).
 
+### Linux, Mac or Windows
+
+Everything works on all three. Part 1 has separate install steps for each, and
+the rest of the guide is the same, except for three things:
+
+| | Linux | Mac | Windows |
+|---|---|---|---|
+| Run a script | `python3 _source/build_all.py` | `python3 _source/build_all.py` | **`py`** `_source/build_all.py` |
+| Keyboard shortcuts | `Ctrl+…` | **`Cmd+…`** (e.g. `Cmd+S`, `Cmd+Shift+R`) | `Ctrl+…` |
+| ImageMagick (photos) | `mogrify …`, `convert …` | **`magick mogrify …`**, **`magick …`** | **`magick mogrify …`**, **`magick …`** |
+
+So on Windows, wherever this guide says `python3`, type `py`. The **▶ Run Python
+File** button in VS Code works the same everywhere.
+
+> **Mac and Windows: watch the capital letters.** Your computer treats
+> `Priya-Nair.webp` and `priya-nair.webp` as the same file, but GitHub Pages
+> does not. A photo can look fine in your preview and still be missing on the
+> live site. Always name files in lowercase (see [3.7](#37-photos-and-images)).
+
 ---
 
 ## Contents
 
+- [Linux, Mac or Windows](#linux-mac-or-windows)
 - [Where everything is](#where-everything-is)
 - [How the site is published: the `web` and `main` branches](#how-the-site-is-published)
 - [Part 1 — One-time setup](#part-1--one-time-setup)
+  ([Linux](#linux-debian-ubuntu-linux-mint-pop_os) · [Mac](#mac) · [Windows](#windows-10-or-11))
 - [Part 2 — The everyday routine: pull → edit → build → check → commit → push → pull request → merge](#part-2--the-everyday-routine)
 - [Part 3 — How to update each page](#part-3--how-to-update-each-page)
 - [Part 4 — When something goes wrong](#part-4--when-something-goes-wrong)
@@ -124,12 +145,16 @@ You only do this once per computer.
 
 ### 1.2 Install the tools
 
-These instructions are for **Debian-based Linux** (Debian, Ubuntu, Linux Mint, Pop!_OS…).
-
 You need: **Git** (tracks changes and talks to GitHub), **Python 3** (runs the
 page scripts), **ImageMagick** (shrinks photos, see [3.7](#37-photos-and-images)),
-**poppler-utils** and **Ghostscript** (convert research figures, see
+**Poppler** and **Ghostscript** (convert research figures, see
 [3.4](#34-research--_sourcebuild_researchpy)) and **VS Code** (the editor you'll work in).
+Poppler and Ghostscript are only needed for `--figures`, and only for papers
+whose figures INSPIRE-HEP doesn't have, so you can skip them at first.
+
+Follow the part for your computer, then [check everything works](#check-everything-works).
+
+#### Linux (Debian, Ubuntu, Linux Mint, Pop!_OS…)
 
 Open a terminal (`Ctrl+Alt+T`) and run:
 
@@ -148,20 +173,66 @@ sudo apt install ./code_*.deb
 
 Start it from your applications menu, or by typing `code` in a terminal.
 
-Nothing else is needed. The scripts use only what comes with Python.
+#### Mac
 
-Check everything works:
+1. Open **Terminal** (press `Cmd+Space`, type *Terminal*, press Enter).
+2. Install Apple's command-line tools, which include **Git**:
+   ```bash
+   xcode-select --install
+   ```
+   A window opens; click **Install** and wait for it to finish.
+3. Install **Homebrew**, the usual way to add programs on a Mac: copy the one-line
+   command from <https://brew.sh>, paste it into Terminal and press Enter. At the
+   end it prints two or three lines under **"Next steps"**; run them too.
+4. Install the rest:
+   ```bash
+   brew install python imagemagick poppler ghostscript
+   brew install --cask visual-studio-code
+   ```
 
-```bash
-git --version
-python3 --version
-mogrify -version
-```
+Start VS Code from **Applications**. To start it from a terminal with `code`, open
+VS Code, press `Cmd+Shift+P`, type **Shell Command: Install 'code' command in PATH**
+and press Enter.
 
-Each should print a version number.
+#### Windows (10 or 11)
+
+1. Open **PowerShell**: press the Windows key, type *PowerShell*, press Enter.
+2. Install everything with **winget**, which comes with Windows:
+   ```powershell
+   winget install -e --id Git.Git
+   winget install -e --id Python.Python.3.12
+   winget install -e --id ImageMagick.ImageMagick
+   winget install -e --id Microsoft.VisualStudioCode
+   winget install -e --id ArtifexSoftware.GhostScript
+   winget install -e --id oschwartz10612.Poppler
+   ```
+   Click **Yes** whenever Windows asks for permission. If `winget` says it can't
+   find one of them, download it from its website instead:
+   [git-scm.com](https://git-scm.com/download/win),
+   [python.org](https://www.python.org/downloads/) (tick **"Add python.exe to PATH"**),
+   [imagemagick.org](https://imagemagick.org/script/download.php#windows),
+   [code.visualstudio.com](https://code.visualstudio.com).
+3. **Close PowerShell (and VS Code, if it is open) and open them again**, so
+   Windows finds the new programs.
+
+In VS Code on Windows, **Terminal → New Terminal** opens PowerShell. All the
+commands in this guide work there, with `py` in place of `python3`.
+
+#### Check everything works
+
+Nothing else is needed: the scripts use only what comes with Python. In a terminal, run:
+
+| Linux | Mac | Windows |
+|---|---|---|
+| `git --version` | `git --version` | `git --version` |
+| `python3 --version` | `python3 --version` | `py --version` |
+| `mogrify -version` | `magick -version` | `magick -version` |
+
+Each should print a version number. If one says *"not found"* or *"not
+recognised"*, see [Part 4](#python3-is-not-recognised--command-not-found).
 
 **Recommended VS Code extensions.** Open the **Extensions** panel (the
-four-squares icon on the left, or `Ctrl+Shift+X`) and install:
+four-squares icon on the left, or `Ctrl+Shift+X`; `Cmd+Shift+X` on a Mac) and install:
 
 - **Python** (by Microsoft): colours the scripts and underlines mistakes in red.
 - **Live Server** (by Ritwick Dey): shows the pages in your browser and refreshes them as they change.
@@ -185,6 +256,17 @@ else made, so a pull never stops with a question about "divergent branches":
 ```bash
 git config --global pull.rebase false
 ```
+
+**Windows only:** run this once as well:
+
+```bash
+git config --global core.autocrlf true
+```
+
+Windows ends lines in text files differently from Linux and Mac. Without this
+setting, every page you rebuild on Windows shows up as *completely* changed, which
+hides your real change and causes conflicts with other editors. (The Git installer
+usually sets it already; running it again does no harm.)
 
 ### 1.4 Download (clone) the website to your computer
 
@@ -265,7 +347,7 @@ In the VS Code terminal (**Terminal → New Terminal**; it opens in the
 python3 _source/build_members.py
 ```
 
-It prints which pages it wrote: its own page, and then the Home page, which
+(On Windows: `py _source/build_members.py`.) It prints which pages it wrote: its own page, and then the Home page, which
 shows the member counts, the latest news and the research areas:
 
 ```
@@ -288,7 +370,9 @@ Never push a change you haven't looked at.
 
 - **With Live Server:** right-click the `.html` file in the Explorer → **Open with
   Live Server**. A browser tab opens. Each time you re-run the script, it refreshes.
-- **Without it:** open the file from your file manager, or run `xdg-open members.html` in the terminal.
+- **Without it:** double-click the file in your file manager (Files, Finder or File
+  Explorer), or open it from the terminal: `xdg-open members.html` on Linux,
+  `open members.html` on a Mac, `start members.html` on Windows.
 
 Check that:
 
@@ -844,42 +928,53 @@ Every visitor downloads the images, so large files use that up quickly.
 
 #### Shrink and convert with ImageMagick (`mogrify`)
 
-ImageMagick is installed in [1.2](#12-install-the-tools). If `mogrify` is
-missing, install it with:
+ImageMagick is installed in [1.2](#12-install-the-tools). In the `hepiitk.github.io`
+folder, with the original photo saved there as `priya-nair.jpg` (already named
+after the person, see step 2 below), run the line for your computer:
 
 ```bash
-sudo apt install imagemagick
-```
-
-Then, in the `hepiitk.github.io` folder, with the original photo saved there as
-`priya-nair.jpg` (already named after the person, see step 2 below):
-
-```bash
+# Linux
 mogrify -path assets/Members -resize 600x600\> -quality 85 -format webp priya-nair.jpg
+# Mac
+magick mogrify -path assets/Members -resize 600x600\> -quality 85 -format webp priya-nair.jpg
 ```
+
+```powershell
+# Windows (PowerShell): the size goes in quotes instead of the backslash
+magick mogrify -path assets/Members -resize "600x600>" -quality 85 -format webp priya-nair.jpg
+```
+
+Linux usually has ImageMagick 6, where the commands are `mogrify` and `convert`.
+Mac and Windows get ImageMagick 7, where you put `magick` in front: `magick mogrify`,
+and plain `magick` instead of `convert`. Everything after that is the same.
 
 | Part | What it does |
 |---|---|
 | `-path assets/Members` | Writes the result into `assets/Members/` (the folder must already exist). The original `priya-nair.jpg` is **not** changed. |
-| `-resize 600x600\>` | Shrinks the picture so neither side is bigger than 600 px, keeping its shape. The `\>` means "only shrink, never enlarge". A 4:5 portrait becomes 480 × 600 px. |
+| `-resize 600x600\>` | Shrinks the picture so neither side is bigger than 600 px, keeping its shape. The `>` means "only shrink, never enlarge"; the backslash before it (or the quotes on Windows) stops the terminal treating `>` as something else. A 4:5 portrait becomes 480 × 600 px. |
 | `-quality 85` | Good quality at a small size. Lower it (e.g. `75`) for an even smaller file. |
 | `-format webp` | Saves it as `priya-nair.webp`. |
 | `priya-nair.jpg` | The photo to convert. Works with `.jpg`, `.jpeg` and `.png` too. |
 
-The result is `assets/Members/priya-nair.webp`. Check its size with
-`ls -lh assets/Members/priya-nair.webp`, then delete the original `.jpg` from
-the `hepiitk.github.io` folder so you don't commit it by accident.
+The result is `assets/Members/priya-nair.webp`. Check its size (in the file
+manager, or with `ls -lh assets/Members/priya-nair.webp` on Linux and Mac, `dir assets\Members`
+on Windows), then delete the original `.jpg` from the `hepiitk.github.io` folder
+so you don't commit it by accident.
 
 - **Several photos at once:** `mogrify -path assets/Members -resize 600x600\> -quality 85 -format webp *.jpg`
 - **A poster:** keep it larger so the text stays readable:
   `mogrify -path assets/conferences -resize 1600x1600\> -quality 85 -format webp symposium-2027.jpg`
-- **A Home page photo with a new name**, straight from the camera file. `convert`
-  is part of ImageMagick; `-strip` removes the camera data, including the location:
+- **A Home page photo with a new name**, straight from the camera file. `-strip`
+  removes the camera data, including the location. On Linux use `convert`; on a
+  Mac or Windows write `magick` instead of `convert`:
   ```bash
   convert DSC_0880.JPG -auto-orient -strip -resize '1800x1800>' -quality 82 assets/home/group-2025.webp
   convert DSC_0858.JPG -auto-orient -strip -resize '900x900>'   -quality 80 assets/home/posters-1.webp
   ```
+  On Windows, use double quotes: `magick DSC_0880.JPG -auto-orient -strip -resize "1800x1800>" -quality 82 assets/home/group-2025.webp`.
   The group photo is kept larger (1800 px) because it spans the page.
+- On the Mac and Windows commands above, replace `mogrify` with `magick mogrify`
+  and the `\>` with a quoted size, as shown at the start of this section.
 
 All options are explained on the ImageMagick page: <https://imagemagick.org/mogrify/>
 
@@ -895,13 +990,16 @@ All options are explained on the ImageMagick page: <https://imagemagick.org/mogr
 4. Write **exactly** that file name in the `"photo"` / `"poster"` field (or in
    `GROUP_PHOTO` / `GALLERY`) and re-run the script.
 
-> ⚠️ **Capital letters matter.** Linux and GitHub Pages treat `Priya-Nair.webp`
-> and `priya-nair.webp` as **different files**. If a photo shows only
-> **initials**, check the capital letters and the extension (`.webp` vs `.jpg`)
-> in both the file name and the script.
+> ⚠️ **Capital letters matter.** GitHub Pages (and Linux) treat `Priya-Nair.webp`
+> and `priya-nair.webp` as **different files**. Mac and Windows don't, so a photo
+> whose capital letters don't match the script **shows in your preview but not on
+> the live site**. If a photo shows only **initials** on the live site, check the
+> capital letters and the extension (`.webp` vs `.jpg`) in both the file name and
+> the script.
 
-> **Renaming a folder only by its capital letters** (for example `Research` →
-> `research`)? Git may not notice. Do it through Git, in two steps:
+> **Renaming a file or folder only by its capital letters** (for example `Research` →
+> `research`)? Git may not notice, and on a Mac or Windows it almost certainly
+> won't. Do it through Git, in two steps:
 > `git mv assets/Research assets/tmp && git mv assets/tmp assets/research`
 
 Remember to **commit the image file too**. It appears under **Changes** with a **U** (untracked).
@@ -950,9 +1048,14 @@ The red squiggly underline from the **Python** extension usually points at the p
 
 ### "`python3` is not recognised / command not found"
 
-Python isn't installed. Install it with your package manager (see
-[1.2](#12-install-the-tools)), for example `sudo apt install python3`, then
-**close and reopen VS Code**.
+- **Windows:** type `py` instead of `python3` (for example `py _source/build_all.py`).
+  If `py` isn't found either, Python isn't installed: see [1.2](#12-install-the-tools).
+- **Mac:** run `brew install python`.
+- **Linux:** run `sudo apt install python3`.
+
+Then **close and reopen VS Code** (and any terminal), so it finds the new program.
+The same goes for `git`, `mogrify` or `magick`: install what's missing as in
+[1.2](#12-install-the-tools), then reopen VS Code.
 
 ### "My change disappeared"
 
@@ -1118,7 +1221,9 @@ The first four also refresh the Home page (`index.html`) every time.
 
 ### The same thing in a terminal
 
-Run these in the `hepiitk.github.io` folder (VS Code: **Terminal → New Terminal**):
+Run these in the `hepiitk.github.io` folder (VS Code: **Terminal → New Terminal**).
+On Windows write `py` for `python3`; on Mac and Windows write `magick mogrify` for
+`mogrify` (with the size in quotes on Windows, see [3.7](#37-photos-and-images)):
 
 ```bash
 git switch web                             # make sure you're on the web branch
